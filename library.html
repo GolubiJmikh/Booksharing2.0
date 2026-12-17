@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Букшеринг — Каталог</title>
+  <!-- Веб-шрифт (WOFF2, font-display: swap) подключается первым -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/library.css" />
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- LCP-изображение первого экрана: преприт + srcset -->
+  <link rel="preload" as="image" href="assets/img/hero.jpg"
+        imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1600.webp 1600w"
+        imagesizes="100vw" fetchpriority="high">
+  <script src="js/main.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/library.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html">
+                <img src="assets/logo.png" alt="Лого" width="360" height="360">
+            </a>
+            <div class="header-center">
+                <form class="header-search">
+                    <input class="input" type="search" placeholder="Найти книгу..." />
+                </form>
+                <a class="btn btn--outline mobile-fav">
+                    Избранное: <span class="badge" data-fav-count>0</span>
+                </a>
+            </div>
+            <button class="menu-toggle" data-menu-toggle>
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav" data-nav>
+                <a class="btn btn--outline" href="library.html">Каталог</a>
+                <a class="btn btn--outline" href="add-book.html">Добавить книгу</a>
+                <a class="btn btn--outline desktop-fav">
+                    Избранное: <span class="badge" data-fav-count>0</span>
+                </a>
+                <a class="btn btn--primary" href="messages.html">Войти</a>
+            </nav>
+        </div>
+    </header>
+
+  <!-- Первый экран: основное изображение (LCP-элемент, загружается сразу,
+       fetchpriority="high", без lazy) -->
+  <section class="lib-hero" aria-label="Книги участников обмена">
+    <img class="lib-hero__img" src="assets/img/hero.jpg"
+         srcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1600.webp 1600w"
+         sizes="100vw" width="1600" height="600"
+         fetchpriority="high" decoding="async"
+         alt="Обложки книг участников обмена">
+    <div class="lib-hero__shade" aria-hidden="true"></div>
+    <h1 class="lib-hero__title">Каталог книг — дай книге вторую жизнь</h1>
+  </section>
+
+    <!-- Короткое видео: есть элементы управления, preload="none",
+         автозапуск отключён — файл запросится только после «Воспроизвести» -->
+    <section class="video-block container" aria-label="Видео о проекте">
+      <h2 class="page-title">Как работает Букшеринг</h2>
+      <video class="intro-video" controls preload="none" width="1280" height="720"
+             poster="assets/video/poster.jpg">
+        <source src="assets/video/intro.mp4" type="video/mp4">
+        Ваш браузер не поддерживает встроенное видео.
+      </video>
+    </section>
+
+  <main class="container page-pad">
+    <h2 class="page-title">Поиск по автору или названию книги:</h2>
+
+    <div class="library-layout">
+      <section>
+        <div class="search-row">
+          <input class="input" type="search" placeholder="Поиск" data-library-search aria-label="Поиск по каталогу" />
+        </div>
+
+        <!-- Список записей рендерится из API/БД (js/api.js) -->
+        <div class="book-grid" data-grid></div>
+      </section>
+
+      <aside class="card sidebar" data-filters aria-label="Фильтры">
+    <button class="filter-toggle" data-filter-toggle>
+        <span>V</span> Фильтры
+    </button>
+        <div class="filter-content" data-filter-content>
+          <div class="filter-block">
+            <h3>Жанры</h3>
+            <label class="check"><input type="checkbox" name="genre" value="Ужасы"> Ужасы</label>
+            <label class="check"><input type="checkbox" name="genre" value="Фантастика"> Фантастика</label>
+            <label class="check"><input type="checkbox" name="genre" value="Детектив"> Детектив</label>
+            <label class="check"><input type="checkbox" name="genre" value="Проза"> Проза</label>
+            <label class="check"><input type="checkbox" name="genre" value="Роман"> Роман</label>
+            <label class="check"><input type="checkbox" name="genre" value="Классика"> Классика</label>
+          </div>
+
+          <div class="filter-block">
+            <h3>Язык книги</h3>
+            <label class="check"><input type="checkbox" name="lang" value="Русский"> Русский</label>
+            <label class="check"><input type="checkbox" name="lang" value="Английский"> Английский</label>
+          </div>
+
+          <div class="filter-block">
+            <h3>Состояние</h3>
+            <label class="check"><input type="checkbox" name="cond" value="Новая"> Новая</label>
+            <label class="check"><input type="checkbox" name="cond" value="Видавшая виды"> Видавшая виды</label>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links"><a href="#">ВКонтакте</a> | <a href="#">Max</a> | <a href="#">Правила сообщества</a></div>
+      <div class="footer-copy">© 2026 Букшеринг. Все права защищены</div>
+    </div>
+  </footer>
+</body>
+
+</html>
